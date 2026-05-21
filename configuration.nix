@@ -68,6 +68,9 @@
   # Configurer le clavier de la console
   console.keyMap = "fr";
 
+  # VirtualBox guest additions
+  virtualisation.virtualbox.guest.enable = true;
+
   # Autorisation des packages non free
   nixpkgs.config.allowUnfree = true;
 

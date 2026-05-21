@@ -8,7 +8,7 @@
     gcc
     gnumake
     pkg-config
-    android-studio
+    # android-studio
     docker
     wget
     python3

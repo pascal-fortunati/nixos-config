@@ -2,10 +2,13 @@
 
 {
   xdg.configFile."hypr/hyprland.conf".text = ''
-    $mod = SUPER
+    $mod = ALT
     $terminal = kitty
     $menu = wofi --show drun
     $browser = google-chrome
+
+    env = WLR_RENDERER_ALLOW_SOFTWARE,1
+    env = WLR_NO_HARDWARE_CURSORS,1
 
     monitor = ,preferred,auto,1
 
@@ -19,24 +22,26 @@
 
     general {
       gaps_in = 8
-      gaps_out = 16
+      gaps_out = 18
       border_size = 2
-      col.active_border = rgb(89b4fa) rgb(f5c2e7) 45deg
-      col.inactive_border = rgb(313244)
+      col.active_border = rgb(89b4fa) rgb(cba6f7) 45deg
+      col.inactive_border = rgb(1e1e2e)
       layout = dwindle
     }
 
     decoration {
-      rounding = 10
+      rounding = 12
       blur {
         enabled = true
-        size = 6
-        passes = 2
+        size = 7
+        passes = 3
       }
-      drop_shadow = true
-      shadow_range = 12
-      shadow_render_power = 3
-      col.shadow = rgba(1e1e2ecc)
+      shadow {
+        enabled = true
+        range = 16
+        render_power = 4
+        color = rgba(0f0f1bcc)
+      }
     }
 
     animations {
@@ -58,12 +63,15 @@
 
     exec-once = waybar
     exec-once = hyprpaper
+    exec-once = swaync
+    exec-once = hypridle
 
     bind = $mod, Return, exec, $terminal
     bind = $mod, D, exec, $menu
     bind = $mod, B, exec, $browser
     bind = $mod, Q, killactive
     bind = $mod, F, fullscreen
+    bind = $mod, L, exec, hyprlock
     bind = $mod, M, exit
 
     bind = $mod, left, movefocus, l
@@ -92,6 +100,60 @@
     preload = /home/zeigadis/.config/hypr/wallpaper.png
     wallpaper = ,/home/zeigadis/.config/hypr/wallpaper.png
     splash = false
+  '';
+
+  xdg.configFile."hypr/hypridle.conf".text = ''
+    general {
+      lock_cmd = hyprlock
+      before_sleep_cmd = hyprlock
+      after_sleep_cmd = hyprctl dispatch dpms on
+    }
+
+    listener {
+      timeout = 300
+      on-timeout = hyprlock
+    }
+
+    listener {
+      timeout = 600
+      on-timeout = hyprctl dispatch dpms off
+      on-resume = hyprctl dispatch dpms on
+    }
+  '';
+
+  xdg.configFile."hypr/hyprlock.conf".text = ''
+    background {
+      path = /home/zeigadis/.config/hypr/wallpaper.png
+      blur_passes = 3
+      blur_size = 6
+    }
+
+    input-field {
+      size = 320, 60
+      outline_thickness = 2
+      dots_size = 0.3
+      dots_spacing = 0.3
+      dots_center = true
+      font_color = rgb(cdd6f4)
+      outer_color = rgb(89b4fa)
+      inner_color = rgb(11111b)
+      check_color = rgb(cba6f7)
+      fail_color = rgb(f38ba8)
+      rounding = 12
+      position = 0, -120
+      halign = center
+      valign = center
+      placeholder_text = <span foreground=\"##cdd6f4\">Password</span>
+    }
+
+    label {
+      text = $TIME
+      font_size = 56
+      color = rgb(cdd6f4)
+      position = 0, 120
+      halign = center
+      valign = center
+    }
   '';
 
   xdg.configFile."waybar/config".text = ''
@@ -130,19 +192,22 @@
     }
 
     window#waybar {
-      background: rgba(30, 30, 46, 0.9);
+      background: rgba(17, 17, 27, 0.9);
       border-bottom: 1px solid #313244;
     }
 
     #workspaces button {
       padding: 0 8px;
       margin: 4px 2px;
-      background: #313244;
-      border-radius: 6px;
+      background: #1e1e2e;
+      border-radius: 8px;
+      box-shadow: 0 0 6px rgba(137, 180, 250, 0.2);
     }
 
     #workspaces button.active {
       background: #89b4fa;
+      color: #11111b;
+      box-shadow: 0 0 10px rgba(137, 180, 250, 0.6);
     }
 
     #clock,
@@ -150,10 +215,12 @@
     #pulseaudio,
     #battery,
     #tray {
-      background: #1e1e2e;
+      background: #11111b;
       padding: 0 10px;
       margin: 4px 2px;
-      border-radius: 6px;
+      border-radius: 8px;
+      border: 1px solid #313244;
+      box-shadow: 0 0 10px rgba(203, 166, 247, 0.18);
     }
   '';
 
@@ -169,16 +236,17 @@
 
   xdg.configFile."wofi/style.css".text = ''
     window {
-      background-color: #1e1e2e;
+      background-color: #11111b;
       border: 2px solid #89b4fa;
-      border-radius: 12px;
+      border-radius: 14px;
+      box-shadow: 0 0 16px rgba(137, 180, 250, 0.45);
     }
 
     #input {
       margin: 8px;
       padding: 8px;
       border-radius: 8px;
-      background-color: #313244;
+      background-color: #1e1e2e;
       color: #cdd6f4;
     }
 
@@ -188,8 +256,46 @@
     }
 
     #entry:selected {
-      background-color: #f5c2e7;
-      color: #1e1e2e;
+      background-color: #cba6f7;
+      color: #11111b;
+    }
+  '';
+
+  xdg.configFile."swaync/config.json".text = ''
+    {
+      "positionX": "right",
+      "positionY": "top",
+      "layer": "overlay",
+      "control-center-layer": "top",
+      "notification-icon-size": 48,
+      "notification-body-image-height": 120,
+      "notification-body-image-width": 200,
+      "timeout": 6
+    }
+  '';
+
+  xdg.configFile."swaync/style.css".text = ''
+    * {
+      font-family: "JetBrainsMono Nerd Font", "Noto Sans";
+      color: #cdd6f4;
+    }
+
+    .notification {
+      background: #11111b;
+      border: 1px solid #313244;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(137, 180, 250, 0.25);
+      padding: 12px;
+    }
+
+    .summary {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .body {
+      font-size: 12px;
+      color: #bac2de;
     }
   '';
 }

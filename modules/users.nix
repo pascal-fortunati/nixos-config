@@ -13,6 +13,7 @@
     enable = true;
     ohMyZsh = {
       enable = true;
+      package = pkgs.oh-my-zsh;
       theme = "powerlevel10k/powerlevel10k";
       plugins = [ "git" "docker" "sudo" "history" ];
       custom = "${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k";
@@ -20,6 +21,7 @@
   };
 
   environment.systemPackages = with pkgs; [
+    oh-my-zsh
     zsh-powerlevel10k
   ];
 

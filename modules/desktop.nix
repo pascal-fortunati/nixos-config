@@ -4,7 +4,12 @@
   services.xserver.enable = true;
 
   services.displayManager.sddm.enable = true;
-  services.displayManager.sddm.theme = "catppuccin";
+  services.displayManager.sddm.theme = "catppuccin-mocha-mauve";
+  services.displayManager.sddm.settings = {
+    General = {
+      Language = "fr_FR";
+    };
+  };
   services.displayManager.defaultSession = "hyprland";
 
   services.pipewire = {

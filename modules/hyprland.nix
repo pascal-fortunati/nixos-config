@@ -8,5 +8,8 @@
     wofi
     kitty
     hyprpaper
+    swaynotificationcenter
+    hyprlock
+    hypridle
   ];
 }
